@@ -1,0 +1,27 @@
+# Plex Kid Movies — Configuration
+# Copy to config.yaml and fill in your values.
+
+plex:
+  url: "http://192.168.1.100:32400"    # Your Plex server URL
+  token: "YOUR_PLEX_TOKEN"              # X-Plex-Token (see: https://support.plex.tv/articles/204059436)
+  movies_library: "Movies"              # Name of your main movies library
+  kids_library: "Kid Movies"            # Name of the kid movies library (for scan trigger)
+
+tmdb:
+  api_key: "YOUR_TMDB_API_KEY"          # Free key from themoviedb.org
+
+paths:
+  movies: "/mnt/pool/media/movies"          # Source: main movies folder
+  kid_movies: "/mnt/pool/media/kid-movies"  # Destination: kid movies folder (hard links)
+
+# Content filter thresholds
+# Each IMDb parental guide category is: None, Mild, Moderate, Severe
+# Set the maximum allowed severity for each category.
+# Movies exceeding ANY threshold are auto-rejected.
+# Movies at the threshold are flagged for review.
+filters:
+  sex_nudity: "None"         # Strict — any nudity content rejects
+  violence: "Mild"           # Allow mild cartoon/slapstick violence
+  profanity: "None"          # No profanity
+  alcohol_drugs: "Mild"      # Allow mild references
+  frightening: "Mild"        # Allow mildly scary scenes
